@@ -58,6 +58,15 @@ graph TB
 - Address pool pre-generation
 - Graceful shutdown and error recovery
 
+## Production Plan
+
+See [docs/production-plan.md](docs/production-plan.md) for a realistic path to deploy and who this is for.
+
+## Airgap Tools (MVP)
+
+- **airgap-cli**: build unsigned envelopes, sign offline, verify signed payloads.
+- **airgap-ui**: local web UI to render QR and decode base64 envelopes.
+
 ## Transaction Flow
 
 ```mermaid
@@ -155,6 +164,37 @@ cp config.example.json config.json
 
 # Cold Signer (on air-gapped machine)
 ./bin/cold-signer -config config.json
+```
+
+### Airgap CLI (local demo)
+
+```bash
+go build ./cmd/airgap-cli
+
+./airgap-cli build-eth \
+  --from 0x... \
+  --to 0x... \
+  --value-wei 1000000000000000000 \
+  --nonce 1 \
+  --gas-limit 21000 \
+  --max-fee-wei 30000000000 \
+  --max-tip-wei 1500000000 \
+  --chain-id 1 \
+  --out unsigned.json
+
+./airgap-cli sign-eth \
+  --in unsigned.json \
+  --mnemonic "word1 word2 ..." \
+  --out signed.json
+
+./airgap-cli verify-eth --unsigned unsigned.json --signed signed.json
+```
+
+### Airgap UI
+
+```bash
+go build ./cmd/airgap-ui
+./airgap-ui -listen 127.0.0.1:8082
 ```
 
 ## Project Structure

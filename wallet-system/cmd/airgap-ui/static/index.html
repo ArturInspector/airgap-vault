@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Airgap Console</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Airgap Console</h1>
+      <p>Generate and inspect air-gap envelopes. Use CLI for build/sign.</p>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>Encode to QR</h2>
+        <label for="encodeFormat">Input format</label>
+        <select id="encodeFormat">
+          <option value="json" selected>Envelope JSON</option>
+          <option value="base64">Base64 envelope</option>
+        </select>
+
+        <label for="encodeInput">Envelope input</label>
+        <textarea id="encodeInput" placeholder="Paste envelope JSON or base64"></textarea>
+
+        <div class="row">
+          <button id="encodeBtn">Generate QR</button>
+          <label for="qrSize">QR size</label>
+          <input id="qrSize" type="number" min="128" max="1024" value="320" />
+        </div>
+
+        <label for="encodeOutput">Base64 payload</label>
+        <textarea id="encodeOutput" readonly></textarea>
+
+        <div class="qr">
+          <img id="qrImage" alt="QR preview" />
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Decode from Base64</h2>
+        <label for="decodeInput">Base64 payload</label>
+        <textarea id="decodeInput" placeholder="Paste base64 envelope"></textarea>
+
+        <div class="row">
+          <button id="decodeBtn">Decode</button>
+        </div>
+
+        <label for="decodeMeta">Envelope summary</label>
+        <div id="decodeMeta" class="meta"></div>
+
+        <label for="decodeOutput">Envelope JSON</label>
+        <pre id="decodeOutput"></pre>
+      </section>
+    </main>
+
+    <footer>
+      <p>Tip: keep base64 short for QR. For large payloads use USB.</p>
+    </footer>
+
+    <div id="status" class="status" role="alert"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
